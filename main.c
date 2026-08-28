@@ -9,6 +9,7 @@ void print_usage(const char *program)
     printf("Usage:\n");
     printf("  %s hide <file> <line_number>\n", program);
     printf("  %s restore <file> <line_number>\n", program);
+    printf("  %s --help\n", program);
 }
 
 int main(int argc, char *argv[])
@@ -18,6 +19,12 @@ int main(int argc, char *argv[])
         print_usage(argv[0]);
         return 1;
     }
+
+if (strcmp(argv[1], "--help") == 0)
+{
+    print_usage(argv[0]);
+    return 0;
+}
 
     if (strcmp(argv[1], "hide") == 0)
     {
