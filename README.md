@@ -1,26 +1,34 @@
 # Linux C File Line Hider
 
-A small command-line utility written in C for Linux that hides and restores specific lines in text files.
+A lightweight command-line utility written in C for Linux that hides and restores individual lines in text files without modifying the original file.
+
+The program creates separate output files for hidden and restored content, making the original file safe from modification.
 
 ## Features
 
 - Hide a specific line in a text file
 - Restore a hidden line
 - Preserve the original file
-- Create separate output files
+- Create separate `.hidden` and `.restored` output files
 - Validate line numbers
-- Handle file errors
+- Handle file access and output errors
+- Command-line interface
 - Modular C source structure
-- Build with Makefile
-- Compile with GCC
+- Makefile-based build system
+- GCC compilation
+- No external dependencies
 
-## Requirements
+## How It Works
 
-- Linux
-- GCC
-- Make
+When a line is hidden, the program creates a new file with the `.hidden` suffix.
 
-## Build
+The selected line is replaced with a `[HIDDEN]` marker while the original line is stored immediately after it.
 
-```bash
-make
+Example:
+
+Original file:
+
+```text
+Line 1
+Line 2
+Line 3
